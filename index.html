@@ -1067,6 +1067,7 @@ function showArea(tabIdx){
   document.getElementById('area-edit-btn').textContent=areaEditMode?'完了':'編集';
   renderAreaList();
 }
+const AREA_PREFECTURE_LABELS={"西関東":"東京・神奈川・山梨","東関東":"千葉・埼玉・茨城・栃木・群馬","中部":"愛知・三重・静岡・岐阜","近畿関西":"大阪・京都・兵庫・滋賀・奈良・和歌山","北陸":"富山・石川・福井・新潟","中国四国":"鳥取・島根・岡山・広島・山口・徳島・香川・愛媛・高知","九州":"福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄"};
 function renderAreaList(){
   const areas=getAreaList();
   let html='';
@@ -1082,7 +1083,7 @@ function renderAreaList(){
     html+=areas.map((area,i)=>{
       const cnt=getList(curProduct,area).length;
       return`<div class="row-card" onclick="showDestByIdx(${i})">
-        <div class="row-card-body"><div class="row-card-name">${esc(area)}</div><div class="row-card-sub">${cnt}件</div></div>
+        <div class="row-card-body"><div class="row-card-name">${esc(area)}</div>${Object.prototype.hasOwnProperty.call(AREA_PREFECTURE_LABELS,area)?`<div class="row-card-sub" style="font-size:14px;line-height:1.6;color:#43566a">（${esc(AREA_PREFECTURE_LABELS[area])}）</div>`:""}<div class="row-card-sub">${cnt}件</div></div>
         <div class="row-card-arrow">›</div></div>`;
     }).join('');
   }
@@ -1956,7 +1957,7 @@ async function deleteViewingPhoto(){
 
 
 /* ===== PWA v2026.11.09.2: 既存保存キー・DB・Drive方式は変更しない ===== */
-const PWA_VERSION='2026.11.09.1';
+const PWA_VERSION='2026.12.08.1';
 const PWA_LAST_LOCAL_SAVE_KEY='niouroshi-pwa-last-local-save-v1';
 let pwaBackupError=false;
 function updatePwaStatus(){
@@ -2010,3 +2011,4 @@ startApp();
 <!-- 変更履歴 2026-11-09 v2026.11.09.1: PWA manifest、Service Worker登録、起動/端末保存/Driveバックアップ状態表示を追加。既存のlocalStorage/IndexedDB/写真/JSON/Driveバックアップ/復元/カメラ機能を維持。 -->
 <!-- 変更履歴 2026-11-09 v2026.11.09.2: manifestの固有IDを /niouroshi-app/ に修正し、他のGitHub Pagesアプリとの識別重複を防止。既存データの保存先・キー・連携方式は変更なし。 -->
 <!-- 変更履歴 2026-11-11 v2026.11.11.1: 客先名・記号・地域・住所・メモ等の横断検索、複数語検索、検索件数、検索クリア、検索結果の関連情報表示、文字サイズと余白・カード視認性を改善。既存保存キー・写真・Drive・バックアップ・PWA識別IDは維持。 -->
+<!-- 変更履歴 2026-12-08 v2026.12.08.1: エステル・ポリマーの地域選択に都道府県の補足表示を追加。地域キーと保存構造は変更なし。 -->
